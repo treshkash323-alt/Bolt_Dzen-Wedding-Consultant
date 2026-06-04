@@ -1,0 +1,7 @@
+{
+  "typescript.tsconfig": "supabase/functions/tsconfig.json",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "files.associations": {
+    "supabase/functions/**/*.ts": "typescript"
+  }
+}

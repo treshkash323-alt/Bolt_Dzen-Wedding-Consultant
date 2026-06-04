@@ -1,4 +1,5 @@
-import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+/// <reference path="../deno-shim.d.ts" />
+// Выполняется на Supabase Edge (Deno). JSR-импорт только в Bolt/деплое — для VS Code не нужен.
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -53,7 +54,7 @@ function stageHint(userTurn: number): string {
   return "ЭТАП: ответ на уточнение или возражение по базе. Без нового приветствия.";
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: cors });
   }
