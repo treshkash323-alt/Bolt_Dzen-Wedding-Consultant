@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Проверка Supabase Edge chat: симуляция 03_test_dialog.md"""
+"""Проверка Supabase Edge chat — скопируйте в _test_chat_api.py (не коммитьте ключи)."""
 import json
+import os
 import pathlib
 import urllib.request
 
-ANON = (
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
-    "eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzcGp4d2V1b3d1em5sZW11dmpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1MTkwOTQsImV4cCI6MjA5NjA5NTA5NH0."
-    "hvDWBqNwk5-d0E4VRQGy8up4za7SKb8ydfR3g9QOwdw"
+ANON = os.environ.get("SUPABASE_ANON_KEY", "")
+URL = os.environ.get(
+    "SUPABASE_CHAT_URL",
+    "https://YOUR_PROJECT.supabase.co/functions/v1/chat",
 )
-URL = "https://bspjxweuowuznlemuvjo.supabase.co/functions/v1/chat"
 OUT = pathlib.Path(__file__).with_name("_sim_out.txt")
 
 
 def chat(payload: dict) -> str:
+    if not ANON:
+        raise SystemExit("Задайте SUPABASE_ANON_KEY в окружении")
     req = urllib.request.Request(
         URL,
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -48,7 +50,7 @@ def main() -> None:
         else:
             messages.append({"role": "user", "content": text})
             reply = chat({"messages": messages})
-            messages.append({"role": "assistant", "content": reply})
+        messages.append({"role": "assistant", "content": reply})
         lines.append(f"\n--- turn {i} ({kind}) ---\n{reply}\n")
     OUT.write_text("".join(lines), encoding="utf-8")
     print("written", OUT)

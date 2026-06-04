@@ -5,3 +5,17 @@ _users_only.txt
 _compare_greeting.py
 ~$*
 *.tmp
+
+# Локальные секреты и тесты (не публиковать)
+_test_chat_api.py
+.env
+.env.*
+!.env.example
+*.local
+
+# Отчёты со скринами рабочего стола — только для школы, не в git
+ПЗ_День1_Bolt_*.docx
+ОТЧЁТ_День1_Bolt_*.docx
+скрины/
+*.bak
+build_docx_bolt_dz1.py
